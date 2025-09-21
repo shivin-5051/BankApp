@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Toast Notifications (ARIA live for screen readers) -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="main-container">
+    <h1>🏦 Welcome to the Bank App</h1>
+
+    <!-- Create Account -->
+    <section aria-labelledby="create-heading">
+      <h2 id="create-heading">Create Account</h2>
+      <form id="account-form" class="form-section">
+        <div>
+          <label for="accountNo">Account No:</label>
+          <input type="number" id="accountNo" name="accountno" required aria-required="true">
+        </div>
+        <div>
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required aria-required="true">
+        </div>
+        <div>
+          <label for="balance">Initial Balance:</label>
+          <input type="number" id="balance" name="balance" required aria-required="true" min="0">
+        </div>
+        <button type="submit">Create</button>
+      </form>
+    </section>
+
+    <!-- Deposit -->
+    <section aria-labelledby="deposit-heading">
+      <h2 id="deposit-heading">Deposit Money</h2>
+      <form id="deposit-form" class="form-section">
+        <div>
+          <label for="depositAccNo">Account No:</label>
+          <input type="number" id="depositAccNo" required aria-required="true">
+        </div>
+        <div>
+          <label for="depositAmount">Amount:</label>
+          <input type="number" id="depositAmount" required aria-required="true" min="1">
+        </div>
+        <button type="submit">Deposit</button>
+      </form>
+    </section>
+
+    <!-- Withdraw -->
+    <section aria-labelledby="withdraw-heading">
+      <h2 id="withdraw-heading">Withdraw Money</h2>
+      <form id="withdraw-form" class="form-section">
+        <div>
+          <label for="withdrawAccNo">Account No:</label>
+          <input type="number" id="withdrawAccNo" required aria-required="true">
+        </div>
+        <div>
+          <label for="withdrawAmount">Amount:</label>
+          <input type="number" id="withdrawAmount" required aria-required="true" min="1">
+        </div>
+        <button type="submit">Withdraw</button>
+      </form>
+    </section>
+
+    <!-- Balance Check -->
+    <section aria-labelledby="check-heading">
+      <h2 id="check-heading">Balance Check</h2>
+      <form id="check-form" class="form-section">
+        <div>
+          <label for="checkAccNo">Account No:</label>
+          <input type="number" id="checkAccNo" required aria-required="true">
+        </div>
+        <button type="submit">Check</button>
+      </form>
+      <p id="check-result" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Transaction History -->
+    <section class="container" aria-labelledby="history-heading">
+      <h2 id="history-heading">Transaction History</h2>
+      <div class="table-container">
+        <table id="transaction-table">
+          <thead>
+            <tr>
+              <th scope="col">Account No</th>
+              <th scope="col">Type</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Date/Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Transactions append here -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Delete Account -->
+    <section aria-labelledby="delete-heading">
+      <h2 id="delete-heading">Delete Account</h2>
+      <form id="delete-form" class="form-section">
+        <label for="deleteAccNo">Account No:</label>
+        <input type="number" id="deleteAccNo" required aria-required="true">
+        <button type="submit">Delete Account</button>
+      </form>
+    </section>
+
+    <!-- Reset All -->
+    <section aria-labelledby="reset-heading">
+      <h2 id="reset-heading" class="sr-only">Reset Data</h2>
+      <button id="resetBtn" class="danger-btn">⚠️ Reset All Data</button>
+    </section>
+
+    <!-- Account List -->
+    <section aria-labelledby="accounts-heading">
+      <h2 id="accounts-heading">All Accounts</h2>
+      <ul id="account-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
